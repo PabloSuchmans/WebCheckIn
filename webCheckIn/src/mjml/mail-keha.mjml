@@ -1,0 +1,231 @@
+<mjml>
+  <mj-body background-color="#fff">
+
+    <mj-section background-color="#fff" padding-top="10px">
+      <mj-column>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" >
+      <mj-column>
+        <mj-image href={{link_hotel}} src={{logo}} alt="Logo" align="center" width="200px" padding="10px 0"></mj-image>
+        </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#4D8305" padding="20px">
+      <mj-column >
+        <mj-text align="center" color="#ffffff" line-height="32px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="28px" padding-top="10px">Acceso Formulario Pre-CheckIn</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#c1c1c1" padding="15px">
+      <mj-column >
+        <mj-text align="center" color="#000" line-height="32px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="28px" padding-top="10px">{{nom_hotel}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- <mj-section background-url="https://creadoresdesoft.com.ar/images/fondo-voucher.jpg" background-repeat="no-repeat" background-size="cover" padding="30px 0">
+      <mj-column background-color="#a2a2a2">
+        <mj-text align="center" color="#ffffff" line-height="32px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="18px" padding="10px">Que tengas un buen viaje.</mj-text>
+      </mj-column>
+      <mj-column width="50%" vertical-align="bottom" >
+      </mj-column>
+    </mj-section> -->
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#6C757D">
+            <p>{{encabezado}}</p>
+          </mj-text>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>Datos de la Reserva</p>
+          </mj-text>
+          <mj-table width="500px">
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Número Reserva</th>
+              <td style="padding: 0 5px;">{{numero_reserva}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Llegada</th>
+              <td style="padding: 0 5px;">{{fecha_desde}} - {{hora_desde}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Salida</th>
+              <td style="padding: 0 5px;">{{fecha_hasta}} - {{hora_hasta}}</td>
+            </tr>
+            <!-- <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Cantidad Menores</th>
+              <td style="padding: 0 5px;">{{cantidad_menores}}</td>
+            </tr> -->
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Cantidad Noches</th>
+              <td style="padding: 0 5px;">{{noches}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Tipo Habitación</th>
+              <td style="padding: 0 5px;">{{nom_tipo_habitacion}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Tipo Pasajero</th>
+              <td style="padding: 0 5px;">{{nom_tipo_pasajero}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Agencia</th>
+              <td style="padding: 0 5px;">{{nom_agencia}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Pre-Reserva</th>
+              <td style="padding: 0 5px;">{{pre_reserva}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Vencimiento Pre-Reserva</th>
+              <td style="padding: 0 5px;">{{fecha_vencimiento}} - {{hora_vencimiento}}</td>
+            </tr>
+          </mj-table>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>Datos del Huésped</p>
+          </mj-text>
+          <mj-table width="500px">
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Nombre</th>
+              <td style="padding: 0 5px;">{{nombre}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Personas</th>
+              <td style="padding: 0 5px;">{{personas}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Teléfono</th>
+              <td style="padding: 0 5px;">{{telefono}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Email</th>
+              <td style="padding: 0 5px;">{{email}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Movilidad</th>
+              <td style="padding: 0 5px;">{{movilidad}}</td>
+            </tr>
+          </mj-table>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>Datos del Alojamiento</p>
+          </mj-text>
+          <mj-table width="500px">
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Atendido por</th>
+              <td style="padding: 0 5px;">{{nom_usuario_ing}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Actualizado por</th>
+              <td style="padding: 0 5px;">{{nom_usuario_modifico}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Habitación Sin Cargo</th>
+              <td style="padding: 0 5px;">{{sin_cargo}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Tarifa por Noche</th>
+              <td style="padding: 0 5px;">{{tarifa_noche}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Importe Descuento</th>
+              <td style="padding: 0 5px;">{{importe_descuento_estadia}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Porcentaje Descuento Estadía</th>
+              <td style="padding: 0 5px;">{{porcentaje_descuento_estadia}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Importe Late Check Out</th>
+              <td style="padding: 0 5px;">{{importe_late_checkout}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Total Estadía</th>
+              <td style="padding: 0 5px;">{{total_estadia}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Porcentaje Descuento Agencia</th>
+              <td style="padding: 0 5px;">{{porcentaje_descuento_agencia}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Importe Descuento Agencia</th>
+              <td style="padding: 0 5px;">{{importe_descuento_agencia}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Importe Descuento Hotel</th>
+              <td style="padding: 0 5px;">{{importe_descuento_hotel}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Importe Total Reserva</th>
+              <td style="padding: 0 5px;">{{importe_total_reserva}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Anticipos</th>
+              <td style="padding: 0 5px;">{{importe_total_anticipos}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Saldo</th>
+              <td style="padding: 0 5px;">{{importe_saldo}}</td>
+            </tr>
+          </mj-table>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>{{nota}}</p>
+          </mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" line-height="17px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="14px" padding="5px 25px">
+            <p>{{pie}}</p>
+          </mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#FFFFFF" padding="10px 0px 10px 0px">
+      <mj-group>
+        <mj-column>
+        <mj-button font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="14px" padding="5px 25px" background-color="#355B03" color="white" href="https://www.creadoresdesoft.com.ar/webCheckIn/formulario-pre-checkin-2/{{codigo_hotel_b64}}/{{numero_reserva_b64}}/{{accion_b64}}/{{nro_reserva_b64}}">
+          Cargar Formulario Pre-CheckIn
+         </mj-button>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0">
+      <mj-column width="60%">
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="11px" padding="5px 25px" line-height="13px">
+            <p>Por favor no responder este mensaje. Ante cualquier duda comuniquese al teléfono del hotel.Gracias</p>
+          </mj-text>
+      </mj-column>
+      <mj-column width="40%">
+        <mj-image href="https://creadoresdesoft.com.ar" src="https://creadoresdesoft.com.ar/images/creadoresdesoft.svg" alt="Logo" align="center" width="150px" padding="10px 0"></mj-image>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

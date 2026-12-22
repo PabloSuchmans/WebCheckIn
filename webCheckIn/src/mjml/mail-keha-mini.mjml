@@ -1,0 +1,107 @@
+<mjml>
+  <mj-body background-color="#fff">
+
+    <mj-section background-color="#fff" padding-top="10px">
+      <mj-column>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#fff" >
+      <mj-column>
+        <mj-image href={{link_hotel}} src={{logo}} alt="Logo" align="center" width="200px" padding="10px 0"></mj-image>
+        </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#4D8305" padding="20px">
+      <mj-column >
+        <mj-text align="center" color="#fff" line-height="32px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="28px" padding-top="10px">Acceso Formulario Pre-CheckIn</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#c1c1c1" padding="15px">
+      <mj-column >
+        <mj-text align="center" color="#000" line-height="32px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="28px" padding-top="10px">{{nom_hotel}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#6C757D">
+            <p>{{encabezado}}</p>
+          </mj-text>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>Datos de la Reserva</p>
+          </mj-text>
+          <mj-table width="500px">
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Número Reserva</th>
+              <td style="padding: 0 5px;">{{numero_reserva}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Nombre</th>
+              <td style="padding: 0 5px;">{{nombre}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Llegada</th>
+              <td style="padding: 0 5px;">{{fecha_desde}} - {{hora_desde}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Salida</th>
+              <td style="padding: 0 5px;">{{fecha_hasta}} - {{hora_hasta}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Cantidad Noches</th>
+              <td style="padding: 0 5px;">{{noches}}</td>
+            </tr>
+            <tr style="text-align:left;padding:5px 0;">
+              <th style="padding: 0 5px 0 0;">Tipo Habitación</th>
+              <td style="padding: 0 5px;">{{nom_tipo_habitacion}}</td>
+            </tr>
+          </mj-table>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>{{nota}}</p>
+          </mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" line-height="17px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="14px" padding="5px 25px">
+            <p>{{pie}}</p>
+          </mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 10px 0px">
+      <mj-group>
+        <mj-column>
+        <mj-button font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="14px" padding="5px 25px" background-color="#355B03" color="white" href="https://cdshoteles.creadoresdesoft.com.ar/hoteleria/webCheckIn/webCheckIn/formulario-pre-checkin-2/{{codigo_hotel_b64}}/{{numero_reserva_b64}}/{{accion_b64}}/{{nro_reserva_b64}}">
+          Cargar Formulario Pre-CheckIn
+         </mj-button>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#fff" padding="10px 0">
+      <mj-column width="60%">
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="11px" padding="5px 25px" line-height="13px">
+            <p>Por favor no responder este mensaje. Ante cualquier duda comuniquese al teléfono del hotel.Gracias</p>
+          </mj-text>
+      </mj-column>
+      <mj-column width="40%">
+        <mj-image href="https://creadoresdesoft.com.ar" src="https://creadoresdesoft.com.ar/logos/CreadoresLogo.png" alt="by Creadores de Soft" align="center" width="150px" padding="10px 0"></mj-image>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

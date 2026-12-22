@@ -1,0 +1,60 @@
+<mjml>
+  <mj-body background-color="#fff">
+
+    <mj-section background-color="#fff" padding-top="10px">
+      <mj-column>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#4D8305" padding="20px">
+      <mj-column >
+        <mj-text align="center" color="#ffffff" line-height="32px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="28px" padding-top="10px">Formulario Pre-CheckIn</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#c1c1c1" padding="15px">
+      <mj-column >
+        <mj-text align="center" color="#000" line-height="32px" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="28px" padding-top="10px">RESERVA {{codigo_reserva}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>Datos del Hotel</p>
+          </mj-text>
+          <mj-table width="500px">
+            {{datos_hotel}}
+          </mj-table>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>Datos del Huésped</p>
+          </mj-text>
+          <mj-table width="500px">
+            {{datos_huesped}}
+          </mj-table>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+
+    <mj-section background-color="#E6E7DC" padding="10px 0px 0px 0px">
+      <mj-group>
+        <mj-column>
+          <mj-text align="left" font-family="Ubuntu, Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif" font-size="15px" padding="5px 25px" color="#BD8714">
+            <p>Datos de los Acompañantes</p>
+          </mj-text>
+          <mj-table width="500px">
+            {{datos_companion}}
+          </mj-table>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+  </mj-body>
+</mjml>
