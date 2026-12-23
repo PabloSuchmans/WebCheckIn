@@ -222,7 +222,7 @@
             @habilitaEnvio="funcHabilitarEnvio($event)"
           ></envio-email>
         </div>
-        <q-btn class="q-ma-sm" glossy icon="send" color="blue-grey-5" label="Enviar Formulario" @click="funcEnviarDatos()" :disable="!habilitaEnvio && datosEmail.mostrar" v-if="accion === 'modificar'"></q-btn>
+        <q-btn class="q-ma-sm" glossy icon="send" color="blue-grey-5" label="Enviar Formulario" @click="funcEnviarDatos()" :loading="guardando" :disable="guardando || (!habilitaEnvio && datosEmail.mostrar)" v-if="accion === 'modificar'"></q-btn>
         <q-btn class="q-ma-sm" glossy icon="print" color="blue-grey-5" label="Imprimir Formulario" @click="funcGenerarPdf()" v-if="accion !== 'modificar'"></q-btn>
       </q-card>
     </div>
@@ -266,6 +266,8 @@ export default {
     const imagenBase64 = ref('')
     const textoEncabezado = ref('')
     const habilitaEnvio = ref(false)
+    const guardando = ref(false)
+    const pedirAdjuntos = ref(false)
     const modificar = ref(null)
 
     onMounted(() => {
@@ -286,7 +288,6 @@ export default {
       log.log('reserva: ' + numeroReserva.value)
       log.log('accion: ' + accion.value)
 
-      datosEmail.value.mostrar = accion.value === 'modificar'
       store.commit('modWeb/imagenLogo', { imagenLogo: 'https://www.creadoresdesoft.com.ar/logos/hotel' + nroHotel.value.trim() + '.png' })
       imagenLogo.value = store.state.modWeb.imagenLogo
       funcCargarDatos()
@@ -305,6 +306,13 @@ export default {
       return valor.replaceAll('=', '')
     }
 
+    function funcConfigurarHotel (hotel) {
+      if (!hotel) return
+      emailHotel.value = hotel.email || ''
+      pedirAdjuntos.value = String(hotel.pedir_adjuntos) === '1'
+      datosEmail.value.mostrar = accion.value === 'modificar' && pedirAdjuntos.value
+    }
+
     function funcCargarDatos () {
       q.loading.show()
       Promise.resolve(funcBuscarInfoCheckIn())
@@ -318,8 +326,7 @@ export default {
               ejecutar.funcEjecutar('INFOClavesValores', consultarClavesValores)
                 .then(res => {
                   if (res.resultado === 'Aceptar') {
-                    emailHotel.value = res.hotel[0].email
-                    datosEmail.value.mostrar = res.hotel[0].pedir_adjuntos === '1'
+                    funcConfigurarHotel(res.hotel && res.hotel[0])
                     numeroRegistro.value = ''
                     datos.value.datos = []
                     let itemClasificacion = -1
@@ -402,7 +409,9 @@ export default {
     }
 
     function funcEnviarDatos () {
-      // q.loading.show()
+      if (guardando.value) return
+      guardando.value = true
+      q.loading.show()
       let enviar = ''
       if (numeroRegistro.value !== '') {
         enviar = {
@@ -417,24 +426,45 @@ export default {
           datos: datos.value
         }
       }
-      // console.log(enviar)
       ejecutar.funcEjecutar('ABMCheckIn', enviar)
         .then(resp => {
-          if (resp.resultado === 'Aceptar') {
-            Promise.resolve(funcBuscarInfoCheckIn())
+          if (resp && resp.resultado === 'Aceptar') {
+            return Promise.resolve(funcBuscarInfoCheckIn())
               .then(respu => {
                 if (respu.resultado === 'Aceptar' && respu.hayDatos) {
                   modificar.value = true
                   funcCargarDatosEmail()
+                } else {
+                  guardando.value = false
+                  q.loading.hide()
+                  q.notify({
+                    color: 'red-5',
+                    textColor: 'white',
+                    icon: 'thumb_down',
+                    message: 'No se pudieron guardar los datos del formulario.'
+                  })
                 }
               })
           }
+          guardando.value = false
+          q.loading.hide()
+          q.notify({
+            color: 'red-5',
+            textColor: 'white',
+            icon: 'thumb_down',
+            message: (resp && resp.mensaje) || 'No se pudieron guardar los datos del formulario.'
+          })
         })
         .catch(err => {
           log.err(err)
-        })
-        .finally(() => {
+          guardando.value = false
           q.loading.hide()
+          q.notify({
+            color: 'red-5',
+            textColor: 'white',
+            icon: 'thumb_down',
+            message: 'No se pudieron guardar los datos del formulario.'
+          })
         })
     }
 
@@ -448,9 +478,9 @@ export default {
         .then(res => {
           if (res.resultado === 'Aceptar') {
             if (res.hayDatos) {
-              emailHotel.value = res.hotel[0].email
+              funcConfigurarHotel(res.hotel && res.hotel[0])
               datos.value = JSON.parse(JSON.stringify(res.datos))
-              if (datos.value.companion.length > 0) {
+              if (datos.value.companion && datos.value.companion.length > 0) {
                 datos.value.companion[0].forEach(item => {
                   datosCompanion.value.push(JSON.parse(JSON.stringify(item)))
                 })
@@ -554,6 +584,17 @@ export default {
     }
 
     function funcCargarDatosEmail () {
+      if (!emailHotel.value || !emailHotel.value.trim()) {
+        guardando.value = false
+        q.loading.hide()
+        q.notify({
+          color: 'red-5',
+          textColor: 'white',
+          icon: 'thumb_down',
+          message: 'No se pudo enviar el email: el hotel no tiene email configurado.'
+        })
+        return
+      }
       let datosHotel = ''
       let datosHuesped = ''
       let datosCompanion = ''
@@ -627,7 +668,7 @@ export default {
         emailList: {
           to: [
             {
-              email: emailHotel.value,
+              email: emailHotel.value.trim(),
               nombre: ''
             }
           ],
@@ -645,20 +686,30 @@ export default {
           datos_huesped: datosHuesped,
           datos_companion: datosCompanion
         },
-        mostrar: true,
+        mostrar: accion.value === 'modificar' && pedirAdjuntos.value,
         enviar: true
       }
     }
 
     function funcRespuestaEmail (evento) {
       q.loading.hide()
-      q.notify({
-        color: 'green-5',
-        textColor: 'white',
-        icon: 'thumb_up',
-        message: 'La documentación fué enviada al Hotel.'
-      })
-      router.push('/formulario-enviado')
+      guardando.value = false
+      if (evento && evento.resultado === 'Aceptar') {
+        q.notify({
+          color: 'green-5',
+          textColor: 'white',
+          icon: 'thumb_up',
+          message: 'La documentación fué enviada al Hotel.'
+        })
+        router.push('/formulario-enviado')
+      } else {
+        q.notify({
+          color: 'red-5',
+          textColor: 'white',
+          icon: 'thumb_down',
+          message: (evento && evento.mensaje) || 'No se pudo enviar el email. Intente nuevamente.'
+        })
+      }
     }
 
     function funcHabilitarEnvio (evento) {
@@ -685,6 +736,7 @@ export default {
       imagenBase64,
       textoEncabezado,
       habilitaEnvio,
+      guardando,
       funcCargarDatosEmail
     }
   }

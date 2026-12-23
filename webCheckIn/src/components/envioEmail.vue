@@ -62,24 +62,19 @@ export default {
     const store = useStore()
     const selectedFile = ref([])
 
-    watch(() => props.datosEmail, (newValue, oldValue) => {
-      if (newValue.enviar) {
+    watch(() => props.datosEmail, (newValue) => {
+      if (newValue && newValue.enviar) {
         enviarMail()
       }
     })
 
-    watch(() => selectedFile.value.length, (newValue, oldValue) => {
-      log.log(`aaaselectedFile.value ${newValue}`)
-      if (props.datosEmail.mostrar) {
-        if (selectedFile.value.length > 0) {
-          context.emit('habilitaEnvio', true)
-        } else {
-          context.emit('habilitaEnvio', false)
-        }
-      } else {
-        context.emit('habilitaEnvio', true)
-      }
-    })
+    watch(
+      () => [props.datosEmail.mostrar, selectedFile.value.length],
+      () => {
+        context.emit('habilitaEnvio', !props.datosEmail.mostrar || selectedFile.value.length > 0)
+      },
+      { immediate: true }
+    )
 
     function fileSelected (file) {
       log.log(file)
@@ -105,6 +100,12 @@ export default {
 
     function enviarMail () {
       $q.loading.show()
+      const destino = props.datosEmail.emailList.to[0]?.email || ''
+      if (!destino) {
+        $q.loading.hide()
+        context.emit('respuestaEmail', { resultado: 'Cancelar', mensaje: 'No se pudo enviar el email: falta el email del hotel.' })
+        return
+      }
       const fd = new FormData()
       selectedFile.value.forEach(item => {
         fd.append('archivos[]', item)
@@ -139,7 +140,10 @@ export default {
           log.log('data', data)
           context.emit('respuestaEmail', data)
         })
-        .catch(error => log.err('error', error))
+        .catch(error => {
+          log.err('error', error)
+          context.emit('respuestaEmail', { resultado: 'Cancelar', mensaje: 'No se pudo conectar con el servidor de emails.' })
+        })
         .finally(() => {
           $q.loading.hide()
         })
